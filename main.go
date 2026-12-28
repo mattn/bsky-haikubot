@@ -31,7 +31,7 @@ import (
 
 const name = "bsky-haikubot"
 
-const version = "0.0.64"
+const version = "0.0.65"
 
 var revision = "HEAD"
 
