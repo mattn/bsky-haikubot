@@ -1,9 +1,8 @@
 package main
 
 import (
-	"bytes"
+	"archive/zip"
 	"context"
-	_ "embed"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -19,10 +18,7 @@ import (
 	"time"
 	"unicode/utf8"
 
-	//"github.com/ikawaha/kagome-dict/uni"
-	//"github.com/ikawaha/kagome-dict/ipa"
-	"github.com/ikawaha/kagome-dict/dict"
-	"github.com/mattn/go-haiku"
+	haiku "github.com/mattn/go-haiku-wasm2go"
 
 	comatproto "github.com/bluesky-social/indigo/api/atproto"
 	"github.com/bluesky-social/indigo/api/bsky"
@@ -49,12 +45,7 @@ var (
 
 	debug = false
 
-	kagomeDic *dict.Dict
-
-	//go:embed userdic.txt
-	dicdata []byte
-
-	userDic *dict.UserDict
+	haikuDic *haiku.Dict
 
 	followers map[string]struct{}
 
@@ -70,15 +61,20 @@ type Event struct {
 
 func init() {
 	time.Local = time.FixedZone("Local", 9*60*60)
+}
 
-	r, err := dict.NewUserDicRecords(bytes.NewReader(dicdata))
+// loadDict loads the dictionary that cmd/mecabdict made.
+func loadDict(name string) error {
+	r, err := zip.OpenReader(name)
 	if err != nil {
-		panic(err.Error())
+		return err
 	}
-	userDic, err = r.NewUserDict()
-	if err != nil {
-		panic(err.Error())
-	}
+	defer r.Close()
+	haikuDic, err = haiku.NewDictFS(r, map[string]string{"userdic": "user.dic"})
+	// give what was allocated while loading back to the OS instead of letting
+	// it sit in the heap.
+	rdebug.FreeOSMemory()
+	return err
 }
 
 func normalize(s string) string {
@@ -93,11 +89,11 @@ func normalize(s string) string {
 }
 
 func isHaiku(s string) bool {
-	return haiku.MatchWithOpt(s, []int{5, 7, 5}, &haiku.Opt{Dict: kagomeDic, UserDict: userDic, Debug: debug})
+	return haiku.MatchWithOpt(s, []int{5, 7, 5}, &haiku.Opt{Dict: haikuDic, Debug: debug})
 }
 
 func isTanka(s string) bool {
-	return haiku.MatchWithOpt(s, []int{5, 7, 5, 7, 7}, &haiku.Opt{Dict: kagomeDic, UserDict: userDic, Debug: debug})
+	return haiku.MatchWithOpt(s, []int{5, 7, 5, 7, 7}, &haiku.Opt{Dict: haikuDic, Debug: debug})
 }
 
 type entry struct {
@@ -476,9 +472,11 @@ func check(s string) int {
 func main() {
 	var ver bool
 	var tt bool
+	var dictFile string
 	flag.BoolVar(&debug, "V", false, "verbose")
 	flag.BoolVar(&ver, "v", false, "show version")
 	flag.BoolVar(&tt, "t", false, "test")
+	flag.StringVar(&dictFile, "dict", "dic.zip", "path to the dictionary made by cmd/mecabdict")
 	flag.Parse()
 
 	if ver {
@@ -486,10 +484,10 @@ func main() {
 		os.Exit(0)
 	}
 
-	kagomeDic = systemDict()
-	// the dictionary allocates far more than it keeps while loading. give
-	// the rest back to the OS instead of letting it sit in the heap.
-	rdebug.FreeOSMemory()
+	if err := loadDict(dictFile); err != nil {
+		slog.Error("failed to load dictionary", slog.Any("error", err))
+		os.Exit(1)
+	}
 
 	if tt {
 		os.Exit(check(strings.Join(flag.Args(), " ")))
