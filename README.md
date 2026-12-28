@@ -13,17 +13,16 @@ $ ./bsky-haikubot
 go install github.com/mattn/bsky-haikubot@latest
 ```
 
-The Docker image is built with the `slimdict` build tag, which embeds a copy of
-the ipa-neologd dictionary with the feature columns go-haiku does not use
-removed (see `cmd/slimdict`). Detection results are the same and it needs about
-400MB less memory. To build it locally:
+It needs a dictionary: ipa-neologd and `userdic.txt`, converted for MeCab. To
+make `dic.zip`, which `bsky-haikubot` loads from the current directory (see
+`-dict`), on Debian:
 
 ```
-go run ./cmd/slimdict -out neologd-slim.dict
-go build -tags slimdict .
+sudo apt install mecab-utils mecab-ipadic
+go run ./cmd/mecabdict -out dic.zip
 ```
 
-Without the tag, the dictionary is embedded as it is.
+The Docker image contains it.
 
 ## License
 
