@@ -9,7 +9,7 @@ require (
 	github.com/ikawaha/kagome-dict-ipa-neologd v0.3.2
 )
 
-require github.com/mattn/go-mecab-wasm2go v0.0.1 // indirect
+require github.com/mattn/go-mecab-wasm2go v0.0.2 // indirect
 
 require (
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
@@ -50,7 +50,7 @@ require (
 	github.com/lestrrat-go/iter v1.0.2 // indirect
 	github.com/lestrrat-go/jwx/v2 v2.1.6 // indirect
 	github.com/lestrrat-go/option v1.0.1 // indirect
-	github.com/mattn/go-haiku-wasm2go v0.0.2
+	github.com/mattn/go-haiku-wasm2go v0.0.3
 	github.com/mattn/go-isatty v0.0.21 // indirect
 	github.com/mattn/go-sqlite3 v1.14.42 // indirect
 	github.com/minio/sha256-simd v1.0.1 // indirect

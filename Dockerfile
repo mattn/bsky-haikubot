@@ -8,11 +8,11 @@ RUN go mod download
 # the dictionary takes long to build and changes less often than the bot
 COPY --link cmd ./cmd
 COPY --link userdic.txt ./
-RUN go run ./cmd/mecabdict -out /dic.zip
+RUN go run ./cmd/mecabdict -out /dic
 COPY --link . .
 RUN CGO_ENABLED=0 go install -buildvcs=false -trimpath -ldflags '-w -s' .
 FROM scratch
-COPY --link --from=build-dev /dic.zip /usr/share/bsky-haikubot/dic.zip
+COPY --link --from=build-dev /dic /usr/share/bsky-haikubot/dic
 COPY --link --from=build-dev /go/bin/bsky-haikubot /go/bin/bsky-haikubot
 COPY --from=build-dev /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
-CMD ["/go/bin/bsky-haikubot", "-dict", "/usr/share/bsky-haikubot/dic.zip"]
+CMD ["/go/bin/bsky-haikubot", "-dict", "/usr/share/bsky-haikubot/dic"]

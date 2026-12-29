@@ -14,12 +14,12 @@ go install github.com/mattn/bsky-haikubot@latest
 ```
 
 It needs a dictionary: ipa-neologd and `userdic.txt`, converted for MeCab. To
-make `dic.zip`, which `bsky-haikubot` loads from the current directory (see
+make `dic`, which `bsky-haikubot` loads from the current directory (see
 `-dict`), on Debian:
 
 ```
 sudo apt install mecab-utils mecab-ipadic
-go run ./cmd/mecabdict -out dic.zip
+go run ./cmd/mecabdict -out dic
 ```
 
 The Docker image contains it.
