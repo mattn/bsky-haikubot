@@ -1,7 +1,6 @@
 package main
 
 import (
-	"archive/zip"
 	"context"
 	"encoding/json"
 	"flag"
@@ -12,7 +11,6 @@ import (
 	"net/url"
 	"os"
 	"regexp"
-	rdebug "runtime/debug"
 	"strings"
 	"sync"
 	"time"
@@ -63,17 +61,11 @@ func init() {
 	time.Local = time.FixedZone("Local", 9*60*60)
 }
 
-// loadDict loads the dictionary that cmd/mecabdict made.
+// loadDict loads the dictionary that cmd/mecabdict made. Its files are mapped
+// into memory, not read.
 func loadDict(name string) error {
-	r, err := zip.OpenReader(name)
-	if err != nil {
-		return err
-	}
-	defer r.Close()
-	haikuDic, err = haiku.NewDictFS(r, map[string]string{"userdic": "user.dic"})
-	// give what was allocated while loading back to the OS instead of letting
-	// it sit in the heap.
-	rdebug.FreeOSMemory()
+	var err error
+	haikuDic, err = haiku.NewDictFS(os.DirFS(name), map[string]string{"userdic": "user.dic"})
 	return err
 }
 
@@ -476,7 +468,7 @@ func main() {
 	flag.BoolVar(&debug, "V", false, "verbose")
 	flag.BoolVar(&ver, "v", false, "show version")
 	flag.BoolVar(&tt, "t", false, "test")
-	flag.StringVar(&dictFile, "dict", "dic.zip", "path to the dictionary made by cmd/mecabdict")
+	flag.StringVar(&dictFile, "dict", "dic", "path to the dictionary made by cmd/mecabdict")
 	flag.Parse()
 
 	if ver {

@@ -275,13 +275,13 @@ github.com/magiconair/properties v1.8.5/go.mod h1:y3VJvCyxH9uVvJTWEGAELF3aiYNyPK
 github.com/mattn/go-colorable v0.0.9/go.mod h1:9vuHe8Xs5qXnSaW/c/ABM9alt+Vo+STaOChaDxuIBZU=
 github.com/mattn/go-colorable v0.1.13 h1:fFA4WZxdEF4tXPZVKMLwD8oUnCTTo08duU7wxecdEvA=
 github.com/mattn/go-colorable v0.1.13/go.mod h1:7S9/ev0klgBDR4GtXTXX8a3vIGJpMovkB8vQcUbaXHg=
-github.com/mattn/go-haiku-wasm2go v0.0.2 h1:blFSD8YhVnROw9a+HFwsUKFwwdktshMRP3RZwlWvetg=
-github.com/mattn/go-haiku-wasm2go v0.0.2/go.mod h1:ayzKodmPaj+l1IQhz5Af/5ps8jnWTzryBnqaRH8Xwj0=
+github.com/mattn/go-haiku-wasm2go v0.0.3 h1:E9kcZyL32r1PiKbxTygd5cc65cFcHgKSBgYoL+3u3Ho=
+github.com/mattn/go-haiku-wasm2go v0.0.3/go.mod h1:6L90VUFdn2vy9wknJtvPuUrrwKQzb9btYXM9wqvMHZI=
 github.com/mattn/go-isatty v0.0.3/go.mod h1:M+lRXTBqGeGNdLjl/ufCoiOlB5xdOkqRJdNxMWT7Zi4=
 github.com/mattn/go-isatty v0.0.21 h1:xYae+lCNBP7QuW4PUnNG61ffM4hVIfm+zUzDuSzYLGs=
 github.com/mattn/go-isatty v0.0.21/go.mod h1:ZXfXG4SQHsB/w3ZeOYbR0PrPwLy+n6xiMrJlRFqopa4=
-github.com/mattn/go-mecab-wasm2go v0.0.1 h1:oFHV+T3TPMdY+NKTB99Ow1d8hXyf4K8E7JKvmomDPFY=
-github.com/mattn/go-mecab-wasm2go v0.0.1/go.mod h1:SVyPIHuOChaqB9SadmM0/8Zpo+K6aWYxqn4IoEyXHPw=
+github.com/mattn/go-mecab-wasm2go v0.0.2 h1:YgmWSaOLHoki26F2yTdsnbJi84Jog2wX3aIbDqgCu3s=
+github.com/mattn/go-mecab-wasm2go v0.0.2/go.mod h1:SVyPIHuOChaqB9SadmM0/8Zpo+K6aWYxqn4IoEyXHPw=
 github.com/mattn/go-sqlite3 v1.14.42 h1:MigqEP4ZmHw3aIdIT7T+9TLa90Z6smwcthx+Azv4Cgo=
 github.com/mattn/go-sqlite3 v1.14.42/go.mod h1:pjEuOr8IwzLJP2MfGeTb0A35jauH+C2kbHKBr7yXKVQ=
 github.com/miekg/dns v1.0.14/go.mod h1:W1PPwlIAgtquWBMBEV9nkV9Cazfe8ScdGz/Lj7v3Nrg=
